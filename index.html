@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#121513" />
+    <meta name="description" content="A safe synthetic CCTV coverage and blindspot instrument." />
+    <title>Blindspot Multiplexer</title>
+  </head>
+  <body>
+    <main id="app" aria-label="Blindspot Multiplexer synthetic surveillance weather instrument">
+      <canvas id="stage" aria-hidden="true"></canvas>
+      <div class="wall-header">
+        <span class="maker">BM-12 / MUNICIPAL SIGNAL WEATHER</span>
+        <strong>BLINDSPOT MULTIPLEXER</strong>
+        <span id="wall-clock">06:14:22 / LOOP 047</span>
+      </div>
+      <section id="monitor-grid" class="monitor-grid" aria-label="Twelve synthetic camera feeds"></section>
+      <section class="console" aria-label="Multiplexer controls">
+        <div class="channel-bank" id="channel-bank" aria-label="Camera channel selector"></div>
+        <div class="transport">
+          <button id="sweep" type="button" aria-pressed="true"><span>SWEEP</span><output id="sweep-out">1.8s</output></button>
+          <button id="inject" type="button"><span>INJECT LOSS</span><output id="inject-out">READY</output></button>
+          <button id="gain" type="button"><span>CRT GAIN</span><output id="gain-out">72%</output></button>
+          <button id="reset" type="button"><span>RESTORE</span><output>ALL FEEDS</output></button>
+        </div>
+        <div class="meters" aria-label="Coverage readouts">
+          <div><span>COVERAGE</span><output id="coverage">91.4%</output><i id="coverage-bar"></i></div>
+          <div><span>BLIND AREA</span><output id="blind">8.6%</output><i id="blind-bar"></i></div>
+          <div><span>MAX DRIFT</span><output id="drift">+180ms</output><i id="drift-bar"></i></div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
